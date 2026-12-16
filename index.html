@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конструктор резюме</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="group">
+      <select id="resumeSelect" aria-label="Выбор резюме"></select>
+      <button id="newBtn">+ Новое</button>
+      <button id="copyBtn">Копия</button>
+      <button id="deleteBtn" class="danger">Удалить</button>
+    </div>
+    <div class="group">
+      <span id="status" role="status"></span>
+      <button id="importBtn">Импорт</button>
+      <button id="exportBtn">Резервная копия</button>
+      <button id="pdfBtn" class="primary">Скачать PDF</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <form id="editor" autocomplete="off"></form>
+    <section class="preview" aria-label="Предпросмотр">
+      <p class="hint">В окне печати выберите «Сохранить как PDF».</p>
+      <div id="sheetWrap">
+        <div id="sheet">
+          <!-- thead/tfoot повторяются на каждой странице и дают верхнее и нижнее поле -->
+          <table class="page">
+            <thead><tr><td></td></tr></thead>
+            <tbody><tr><td><article id="resume"></article></td></tr></tbody>
+            <tfoot><tr><td></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
