@@ -48,11 +48,20 @@ input[type=color] { height: 36px; padding: 2px; }
 .cv-contacts { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 7px; font-size: 9.5pt; color: #4a5160; }
 .cv-section { margin-bottom: 14px; }
 .cv-entry { margin-bottom: 9px; break-inside: avoid; }
+.cv-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6mm; align-items: start; break-inside: avoid; }
+.tpl-columns .cv-side .cv-row { display: block; }
 .cv-line { display: flex; justify-content: space-between; gap: 12px; }
 .cv-dates { font-size: 9.5pt; color: #616979; white-space: nowrap; }
 .cv-sub { color: #4a5160; }
+.cv-project { margin: 8px 0 0; padding-left: 10px; border-left: 2px solid #dde1e8; break-inside: avoid; }
+#resume h4 { margin: 0; font-size: 10.5pt; }
+.cv-stack { margin-top: 3px; }
+.cv-entry:has(.cv-project) { break-inside: auto; }
+.sublist { margin: 4px 0 10px; }
+.sublist > strong { display: block; margin-bottom: 6px; font-size: 12px; }
 .cv-tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .cv-tags span { border: 1px solid #cfd4dd; border-radius: 4px; padding: 1px 7px; font-size: 9.5pt; }
+.cv-tags-lines { flex-direction: column; align-items: flex-start; }
 
 #resume.tpl-classic { font-family: Georgia, "Times New Roman", serif; }
 .tpl-classic .cv-head { border-bottom: 2px solid var(--accent); padding-bottom: 12px; }
