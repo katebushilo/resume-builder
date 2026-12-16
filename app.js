@@ -1,6 +1,8 @@
 'use strict';
 
 const STORAGE_KEY = 'resume-builder.v1';
+const ACCENT = '#46535c'; // спокойный графитовый
+const OLD_ACCENT = '#2457d6'; // прежний синий по умолчанию — заменяется на новый
 
 // Повторяющиеся разделы: [ключ поля, подпись, тип]
 const LISTS = {
@@ -26,8 +28,8 @@ function normalize(raw = {}) {
     id: str(raw.id) || uid(),
     title: str(raw.title) || 'Новое резюме',
     template: Object.hasOwn(TEMPLATES, raw.template) ? raw.template : 'modern',
-    lang: raw.lang === 'en' ? 'en' : 'ru',
-    accent: /^#[0-9a-f]{6}$/i.test(raw.accent) ? raw.accent : '#2457d6',
+    lang: raw.lang === 'ru' ? 'ru' : 'en',
+    accent: /^#[0-9a-f]{6}$/i.test(raw.accent) && raw.accent !== OLD_ACCENT ? raw.accent : ACCENT,
     photo: /^data:image\/(png|jpeg|webp);base64,/.test(raw.photo) ? raw.photo : '',
     summary: str(raw.summary),
     skills: str(raw.skills),
@@ -42,13 +44,13 @@ function normalize(raw = {}) {
 
 function sample() {
   return normalize({
-    title: 'Пример резюме', name: 'Анна Смирнова', role: 'Frontend-разработчик',
-    email: 'anna@example.com', phone: '+000 00 000-00-00', city: 'Минск', link: 'github.com/example',
-    summary: 'Разрабатываю интерфейсы, которыми удобно пользоваться. Это пример — замените текст своим.',
+    title: 'Пример резюме', name: 'Anna Smith', role: 'Frontend Developer',
+    email: 'anna@example.com', phone: '+000 00 000-00-00', city: 'Minsk', link: 'github.com/example',
+    summary: 'I build interfaces that are easy to use. This is a sample — replace it with your own text.',
     skills: 'JavaScript, TypeScript, React, HTML, CSS, Git',
-    experience: [{ role: 'Frontend-разработчик', company: 'ООО «Пример»', from: '2023', text: 'Перевела личный кабинет на React\nСократила время загрузки страниц вдвое' }],
-    education: [{ place: 'Технический университет', degree: 'Информатика, бакалавр', from: '2018', to: '2022' }],
-    languages: [{ name: 'Русский', level: 'родной' }, { name: 'Английский', level: 'B2' }],
+    experience: [{ role: 'Frontend Developer', company: 'Example LLC', from: '2023', text: 'Migrated the customer dashboard to React\nCut page load time in half' }],
+    education: [{ place: 'University of Technology', degree: 'BSc in Computer Science', from: '2018', to: '2022' }],
+    languages: [{ name: 'Russian', level: 'native' }, { name: 'English', level: 'B2' }],
   });
 }
 
